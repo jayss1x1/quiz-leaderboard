@@ -1,25 +1,19 @@
-import csv
+from leaderboard import generate_leaderboard
 
-students = {}
+leaderboard, invalid_records = generate_leaderboard("results.csv")
 
-with open("results.csv", "r") as file:
-    reader = csv.DictReader(file)
+print("\nQUIZ LEADERBOARD")
+print("-" * 40)
 
-    for row in reader:
-        name = row["name"].strip()
-        quiz = row["quiz"]
-        score = row["score"]
-        total = row["total"]
+for student in leaderboard:
+    print(
+        student["rank"],
+        student["name"],
+        str(student["average"]) + "%",
+        "| Quizzes:", student["quiz_count"]
+    )
 
-        if score == "" or total == "":
-            continue
+print("\nInvalid records:", len(invalid_records))
 
-        score = float(score)
-        total = float(total)
-
-        if total <= 0 or score > total or score < 0:
-            continue
-
-        percentage = (score / total) * 100
-
-        print(name, quiz, percentage)
+for record in invalid_records:
+    print(record)

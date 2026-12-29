@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Leaderboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Quiz Leaderboard</h1>
+            <p>Student performance overview</p>
+        </header>
+
+        <section class="leaderboard">
+            <h2>Top Performers</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Student</th>
+                        <th>Average</th>
+                        <th>Quizzes</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in leaderboard %}
+                    <tr>
+                        <td>{{ student.rank }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.average }}%</td>
+                        <td>{{ student.quiz_count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="invalid">
+    <h3>Invalid Records Skipped: {{ invalid_records|length }}</h3>
+
+    {% for record in invalid_records %}
+        <p>Row {{ record.row }}: {{ record.reason }}</p>
+    {% endfor %}
+</section>
+
+    </div>
+
+</body>
+</html>

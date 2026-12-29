@@ -37,6 +37,8 @@ python app.py
 
 Open http://127.0.0.1:5000 in your browser.
 
+IN ORDER TO CHECK WHETHER MOBILE VIEW WORKS YOU CAN USE CTRL+SHIFT+I AND SELECT THE VIEW YOU WANT TO EXPEREINCE
+
 ## Run tests
 
 ```bash
